@@ -1,39 +1,30 @@
-# ARC Booking — Feature Overzicht
+# ARC Booking — Productroadmap
 
-Dit project bevat een interactief en visueel overzicht van de geplande en geïmplementeerde features voor de applicatie **ARC Booking**. Het geeft een duidelijk inzicht in de status en prioriteit van alle verschillende modules en testcases.
+Dit project publiceert een eenvoudige, actuele roadmap voor ARC Booking. De roadmap bevat alleen productonderdelen, bekende bugs en echte ontwikkeltaken. Gedetailleerde acceptatie-, beveiligings- en prestatietests staan apart in [TESTPLAN.md](TESTPLAN.md).
 
-## Projectinhoud
+## Statussen
 
-Het project bestaat uit een standalone, interactief HTML-dashboard:
-* **[index.html](index.html)**: Een interactieve pagina die alle features categoriseert per module, statistieken live berekent en filteropties biedt om snel de status van specifieke onderdelen te bekijken (zoals "Live", "Moet getest", "Bekende bugs", "In ontwikkeling", en "Nog te bouwen").
+- **Klaar**: gebouwd en volgens de oude projectadministratie gereed.
+- **Gebouwd, nog verifiëren**: waarschijnlijk geïmplementeerd, maar nog niet vrijgegeven op basis van de releasechecklist.
+- **Bekende bug**: bestaand gedrag dat hersteld moet worden.
+- **In ontwikkeling**: actief bouwwerk.
+- **Nog te bouwen**: echte toekomstige productontwikkeling.
 
-### Gedekte Modules
+De oude statussen `Moet getest` en `Test fail` zijn verwijderd uit de roadmap. Ook de ongebruikte ureninschattingen zijn verwijderd. Prioriteiten zijn vereenvoudigd naar **Voor lancering**, **Hierna** en **Later**.
 
-1. **🔐 Authenticatie & Toegang** — Login, registratie, multi-tenant isolatie, wachtwoord vergeten flows.
-2. **🏪 Restaurantprofiel & Instellingen** — Openingstijden, capaciteit per tijdslot, branding, privacy.
-3. **📅 Reserveringen (Kern)** — Boekingswidget (gastzijde), dashboard (restaurantzijde), voorkomen van dubbelboekingen, annuleringen.
-4. **🗓 Beschikbaarheid & Agenda** — Agenda-overzicht per dag/week/maand, bufferslots, real-time updates.
-5. **📧 E-mail Notificaties** — Bevestigingsmails, herinneringen, SPF/DKIM verificatie, annuleringslinks.
-6. **💳 Stripe & Abonnementen** — Gratis proefperiode, betaalde abonnementen, Stripe webhooks, opzeggingen.
-7. **🔌 Boekingswidget** — Embeddable widget voor restaurants.
+## Gebruik
 
-## Functionaliteiten
+Start de pagina lokaal met:
 
-* **Interactieve Filters**: Bekijk de status van specifieke onderdelen (zoals "Live", "Moet getest", "Bekende bugs", "In ontwikkeling", en "Nog te bouwen").
-* **Tijdschatting (Uren)**: Vul voor elke feature de geschatte ontwikkeltijd (in uren) in.
-* **Totale Ontwikkeltijd**: De totale geschatte tijd wordt automatisch live bijgehouden en getoond in een statistiek-kaart bovenaan.
-* **LocalStorage persistence**: De ingevulde uren worden automatisch opgeslagen in je browser (`localStorage`), zodat ze behouden blijven bij het herladen van de pagina.
-
-## Hoe te gebruiken
-
-### 1. Lokaal openen via Dev Server (Aanbevolen)
-Installeer de dependencies en start de server:
 ```bash
 npm install
 npm run dev
 ```
-Dit start een dev server en opent automatisch de pagina op [http://localhost:8080](http://localhost:8080).
 
-### 2. Direct openen
-Je kunt ook het bestand **[index.html](index.html)** direct openen in een moderne webbrowser door erop te dubbelklikken.
+Het dashboard opent vervolgens op [http://localhost:8080](http://localhost:8080).
 
+De gepubliceerde lijst in `index.html` is de bron. Wijzigingen die iemand rechtstreeks in het dashboard maakt, worden alleen in diens eigen browser opgeslagen. Daardoor werkt de publieke pagina zonder een onbeveiligde of defecte databasekoppeling.
+
+## Inhoud bijwerken
+
+Pas voor blijvende wijzigingen de `SEED_DATA` in `index.html` aan en publiceer die wijziging via GitHub. Gebruik `TESTPLAN.md` voor concrete controles en houd de roadmap beperkt tot productbeslissingen en ontwikkelwerk.

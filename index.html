@@ -74,14 +74,14 @@
     }
 
     .badge.live      { background: #e6f9ee; color: #1a7a3c; border: 1px solid #b2e8c9; }
-    .badge.test      { background: #fff4e0; color: #8a5a00; border: 1px solid #ffd080; }
-    .badge.test-fail { background: #fff1e5; color: #d95a00; border: 1px solid #ffb880; }
+    .badge.review    { background: #fff4e0; color: #8a5a00; border: 1px solid #ffd080; }
     .badge.bug       { background: #ffeaea; color: #b30000; border: 1px solid #f5b3b3; }
     .badge.wip       { background: #e8eeff; color: #2c45a0; border: 1px solid #b0bfff; }
     .badge.todo      { background: #f0f0f0; color: #555; border: 1px solid #d0d0d0; }
-    .badge.critical  { background: #ffeaea; color: #b30000; border: 1px solid #f5b3b3; }
-    .badge.high      { background: #fff4e0; color: #8a5a00; border: 1px solid #ffd080; }
-    .badge.normal    { background: #f0f0f0; color: #555; border: 1px solid #d0d0d0; }
+    .badge.launch    { background: #ffeaea; color: #b30000; border: 1px solid #f5b3b3; }
+    .badge.next      { background: #fff4e0; color: #8a5a00; border: 1px solid #ffd080; }
+    .badge.later     { background: #f0f0f0; color: #555; border: 1px solid #d0d0d0; }
+    .badge.none      { background: #f8fafc; color: #94a3b8; border: 1px solid #e2e8f0; }
     .badge.Amber     { background: #fdf4ff; color: #a21caf; border: 1px solid #f0abfc; }
     .badge.Revie     { background: #f0fdfa; color: #0f766e; border: 1px solid #5eead4; }
     .badge.Cees      { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
@@ -321,12 +321,11 @@
       flex-shrink: 0;
     }
 
-    .dot.live    { background: #1a7a3c; }
-    .dot.test    { background: #e09000; }
-    .dot.test-fail { background: #d95a00; }
-    .dot.bug     { background: #cc0000; }
-    .dot.wip     { background: #2c45a0; }
-    .dot.todo    { background: #aaa; }
+    .dot.live   { background: #1a7a3c; }
+    .dot.review { background: #e09000; }
+    .dot.bug    { background: #cc0000; }
+    .dot.wip    { background: #2c45a0; }
+    .dot.todo   { background: #aaa; }
 
     .stats-row {
       display: flex;
@@ -345,12 +344,11 @@
       border-top: 3px solid transparent;
     }
 
-    .stat-card.live-card  { border-top-color: #1a7a3c; }
-    .stat-card.test-card  { border-top-color: #e09000; }
-    .stat-card.test-fail-card { border-top-color: #d95a00; }
-    .stat-card.bug-card   { border-top-color: #cc0000; }
-    .stat-card.wip-card   { border-top-color: #2c45a0; }
-    .stat-card.todo-card  { border-top-color: #aaa; }
+    .stat-card.live-card   { border-top-color: #1a7a3c; }
+    .stat-card.review-card { border-top-color: #e09000; }
+    .stat-card.bug-card    { border-top-color: #cc0000; }
+    .stat-card.wip-card    { border-top-color: #2c45a0; }
+    .stat-card.todo-card   { border-top-color: #aaa; }
 
     .stat-num {
       font-size: 32px;
@@ -364,44 +362,13 @@
       color: #888;
     }
 
-    .stat-card.live-card .stat-num  { color: #1a7a3c; }
-    .stat-card.test-card .stat-num  { color: #e09000; }
-    .stat-card.test-fail-card .stat-num { color: #d95a00; }
-    .stat-card.bug-card .stat-num   { color: #cc0000; }
-    .stat-card.wip-card .stat-num   { color: #2c45a0; }
-    .stat-card.todo-card .stat-num  { color: #888; }
+    .stat-card.live-card .stat-num   { color: #1a7a3c; }
+    .stat-card.review-card .stat-num { color: #e09000; }
+    .stat-card.bug-card .stat-num    { color: #cc0000; }
+    .stat-card.wip-card .stat-num    { color: #2c45a0; }
+    .stat-card.todo-card .stat-num   { color: #888; }
 
     .row-hidden { display: none; }
-
-    .time-col {
-      width: 100px;
-      text-align: right;
-    }
-
-    .time-input {
-      width: 70px;
-      padding: 4px 8px;
-      border: 1px solid #ddd;
-      border-radius: 6px;
-      font-size: 13px;
-      font-family: inherit;
-      text-align: right;
-      transition: all 0.15s;
-    }
-
-    .time-input:focus {
-      outline: none;
-      border-color: #1a1a2e;
-      box-shadow: 0 0 0 2px rgba(26, 26, 46, 0.15);
-    }
-
-    .stat-card.time-card {
-      border-top-color: #6366f1;
-    }
-    
-    .stat-card.time-card .stat-num {
-      color: #6366f1;
-    }
 
     .delete-btn {
       opacity: 0;
@@ -481,7 +448,7 @@
     }
 
     @media print {
-      .filter-bar, .filter-btn, .delete-btn, .add-feature-btn, .add-row-placeholder, .drag-col, .time-input { display: none; }
+      .filter-bar, .filter-btn, .delete-btn, .add-feature-btn, .add-row-placeholder, .drag-col { display: none; }
       body { background: white; }
       header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       [contenteditable="true"] { border: none; background: transparent; padding: 0; }
@@ -1086,30 +1053,29 @@
 <header>
   <div>
     <h1>ARC Booking — Feature Overzicht</h1>
-    <span>Planning en status per feature — bijgewerkt juni 2026</span>
+    <span>Eenvoudige productroadmap — bijgewerkt augustus 2026</span>
   </div>
   <div class="meta">
-    Bronnen: testplan v1.0 · kennisbank · GitHub master<br>
-    Bijgewerkt: 22 juni 2026 (PR #42 verwerkt)
+    Bron: opgeschoonde roadmap · detailtests apart<br>
+    Persoonlijke wijzigingen worden lokaal opgeslagen
   </div>
 </header>
 
 <div class="legend">
   <span class="legend-title">Status:</span>
-  <span class="badge live">✓ Live</span>
-  <span class="badge test">⏳ Moet getest</span>
-  <span class="badge test-fail">⚠️ Test fail</span>
+  <span class="badge live">✓ Klaar</span>
+  <span class="badge review">◐ Gebouwd, nog verifiëren</span>
   <span class="badge bug">✗ Bekende bug</span>
   <span class="badge wip">⚙ In ontwikkeling</span>
   <span class="badge todo">○ Nog te bouwen</span>
+  <a href="https://github.com/ceesoddens-bit/ARC-Booking_FeatureOverzicht/blob/main/TESTPLAN.md" target="_blank" rel="noopener">Open de gedetailleerde releasechecklist →</a>
 </div>
 
 <div class="filter-bar">
   <span class="filter-label">Filter:</span>
   <button class="filter-btn active" onclick="filterRows('all', this)">Alles</button>
-  <button class="filter-btn" onclick="filterRows('live', this)">Live</button>
-  <button class="filter-btn" onclick="filterRows('test', this)">Moet getest</button>
-  <button class="filter-btn" onclick="filterRows('test-fail', this)">Test fail</button>
+  <button class="filter-btn" onclick="filterRows('live', this)">Klaar</button>
+  <button class="filter-btn" onclick="filterRows('review', this)">Nog verifiëren</button>
   <button class="filter-btn" onclick="filterRows('bug', this)">Bekende bugs</button>
   <button class="filter-btn" onclick="filterRows('wip', this)">In ontwikkeling</button>
   <button class="filter-btn" onclick="filterRows('todo', this)">Nog te bouwen</button>
@@ -1121,15 +1087,11 @@
   <div class="stats-row" id="stats-row">
     <div class="stat-card live-card">
       <div class="stat-num" id="count-live">0</div>
-      <div class="stat-label">Live &amp; klaar</div>
+      <div class="stat-label">Klaar</div>
     </div>
-    <div class="stat-card test-card">
-      <div class="stat-num" id="count-test">0</div>
-      <div class="stat-label">Moet getest worden</div>
-    </div>
-    <div class="stat-card test-fail-card">
-      <div class="stat-num" id="count-test-fail">0</div>
-      <div class="stat-label">Test fail</div>
+    <div class="stat-card review-card">
+      <div class="stat-num" id="count-review">0</div>
+      <div class="stat-label">Gebouwd, nog verifiëren</div>
     </div>
     <div class="stat-card bug-card">
       <div class="stat-num" id="count-bug">0</div>
@@ -1143,10 +1105,6 @@
       <div class="stat-num" id="count-todo">0</div>
       <div class="stat-label">Nog te bouwen</div>
     </div>
-    <div class="stat-card time-card">
-      <div class="stat-num" id="total-time">0u</div>
-      <div class="stat-label">Totale ontwikkeltijd</div>
-    </div>
   </div>
 
   <!-- MODULES CONTAINER -->
@@ -1154,1105 +1112,467 @@
 
 </div>
 
-<script type="module">
-  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
-  import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyB-o7UztLFmB60OQvsvI03MJ5pewQnx8dk",
-    authDomain: "arcbooking-featurelijst.firebaseapp.com",
-    projectId: "arcbooking-featurelijst",
-    storageBucket: "arcbooking-featurelijst.firebasestorage.app",
-    messagingSenderId: "993330924352",
-    appId: "1:993330924352:web:b68c98a3ab6a7a19ac48a5"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const dataDocRef = doc(db, "dashboard", "data");
+<script>
+  // De gepubliceerde lijst is de bron. Persoonlijke aanpassingen blijven lokaal in de browser.
+  const STORAGE_KEY = 'arc-booking-roadmap-v2';
 
   const SEED_DATA = [
-  {
-    "id": "m1",
-    "title": "Authenticatie & Toegang",
-    "icon": "🔐",
-    "features": [
-      {
-        "id": "f1",
-        "name": "Nieuwe eigenaar registreren",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Account aanmaken, bevestigingsmail, doorsturen naar dashboard",
-        "time": ""
-      },
-      {
-        "id": "f2",
-        "name": "Registratie met bestaand e-mailadres",
-        "status": "test",
-        "priority": "high",
-        "notes": "Duidelijke foutmelding: \"E-mailadres al in gebruik\"",
-        "time": ""
-      },
-      {
-        "id": "f3",
-        "name": "Inloggen met correcte gegevens",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Succesvolle login, doorsturen naar dashboard",
-        "time": ""
-      },
-      {
-        "id": "f4",
-        "name": "Inloggen met verkeerd wachtwoord",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Foutmelding zonder detail over welk veld fout is (veiligheid)",
-        "time": ""
-      },
-      {
-        "id": "f5",
-        "name": "Wachtwoord vergeten flow",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Reset-mail ontvangen, nieuw wachtwoord werkt, oude link ongeldig",
-        "time": ""
-      },
-      {
-        "id": "f6",
-        "name": "Uitloggen",
-        "status": "test",
-        "priority": "high",
-        "notes": "Sessie beëindigd, terug naar loginpagina, geen cached pagina's toegankelijk",
-        "time": ""
-      },
-      {
-        "id": "f7",
-        "name": "Directe URL-toegang zonder login",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Doorsturen naar /login, originele URL onthouden voor redirect na login",
-        "time": ""
-      },
-      {
-        "id": "f8",
-        "name": "Multi-tenant isolatie",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Toegang geweigerd, geen data van ander restaurant zichtbaar",
-        "time": ""
-      },
-      {
-        "id": "f9",
-        "name": "Team-uitnodiging accepteren",
-        "status": "wip",
-        "priority": "high",
-        "notes": "Route /accept-invite bestaat, teamfunctionaliteit net toegevoegd (21 jun 2026)",
-        "time": ""
-      }
-    ]
-  },
-  {
-    "id": "m2",
-    "title": "Restaurantprofiel & Instellingen",
-    "icon": "🏪",
-    "features": [
-      {
-        "id": "f10",
-        "name": "Restaurantprofiel aanmaken",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Profiel opgeslagen, logo zichtbaar, data correct in Firebase",
-        "time": ""
-      },
-      {
-        "id": "f11",
-        "name": "Openingstijden instellen",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Tijden correct opgeslagen, gesloten dag blokkeert reserveringen",
-        "time": ""
-      },
-      {
-        "id": "f12",
-        "name": "Capaciteit per tijdslot instellen",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Systeem blokkeert boekingen boven capaciteit",
-        "time": ""
-      },
-      {
-        "id": "f13",
-        "name": "Speciale sluitingsdagen invoeren",
-        "status": "test",
-        "priority": "high",
-        "notes": "Dag/periode toont \"niet beschikbaar\" in boekingswidget",
-        "time": ""
-      },
-      {
-        "id": "f14",
-        "name": "Contactgegevens wijzigen",
-        "status": "test",
-        "priority": "normal",
-        "notes": "Wijzigingen persistent na herladen",
-        "time": ""
-      },
-      {
-        "id": "f15",
-        "name": "Restaurantprofiel onvolledig opslaan",
-        "status": "test",
-        "priority": "high",
-        "notes": "Validatiefout per leeg verplicht veld, geen opslag",
-        "time": ""
-      },
-      {
-        "id": "f16",
-        "name": "Restaurantselector in instellingen",
-        "status": "bug",
-        "priority": "normal",
-        "notes": "Selector is te klein — UX-issue",
-        "time": ""
-      },
-      {
-        "id": "f17",
-        "name": "Branding / widget-stijl instellen",
-        "status": "live",
-        "priority": "normal",
-        "notes": "Dynamisch brandingsysteem met eigen kleuren en logo gebouwd",
-        "time": ""
-      },
-      {
-        "id": "f18",
-        "name": "Widget-info pagina",
-        "status": "live",
-        "priority": "normal",
-        "notes": "Insluitcode en instructies beschikbaar voor klant",
-        "time": ""
-      },
-      {
-        "id": "f19",
-        "name": "Privacy-instellingen per locatie",
-        "status": "live",
-        "priority": "normal",
-        "notes": "Privacy-pagina per restaurantID aanwezig",
-        "time": ""
-      }
-    ]
-  },
-  {
-    "id": "m3",
-    "title": "Reserveringen — Kernfunctionaliteit",
-    "icon": "📅",
-    "features": [
-      {
-        "id": "f20",
-        "name": "Nieuwe reservering aanmaken (dashboard)",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Reservering aangemaakt, zichtbaar in overzicht, bevestigingsmail verstuurd",
-        "time": ""
-      },
-      {
-        "id": "f21",
-        "name": "Reservering via boekingswidget (gastzijde)",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Gast ontvangt bevestigingsmail, dashboard toont boeking",
-        "time": ""
-      },
-      {
-        "id": "f22",
-        "name": "Dubbelboeking voorkomen — zelfde tijdslot vol",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Tijdslot toont \"niet beschikbaar\", boeking geweigerd",
-        "time": ""
-      },
-      {
-        "id": "f23",
-        "name": "Dubbelboeking — gelijktijdige aanvragen",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Slechts één boeking succesvol, tweede krijgt foutmelding. Geen race condition.",
-        "time": ""
-      },
-      {
-        "id": "f24",
-        "name": "Reservering wijzigen (datum/tijd)",
-        "status": "test",
-        "priority": "high",
-        "notes": "Reservering bijgewerkt, oud slot vrij, nieuw slot bezet, mail verstuurd",
-        "time": ""
-      },
-      {
-        "id": "f25",
-        "name": "Reservering annuleren door restaurant",
-        "status": "test",
-        "priority": "high",
-        "notes": "Status \"Geannuleerd\", slot vrijgegeven, annuleringsmail naar gast",
-        "time": ""
-      },
-      {
-        "id": "f26",
-        "name": "Reservering annuleren door gast",
-        "status": "test",
-        "priority": "high",
-        "notes": "Via annuleringslink in bevestigingsmail, slot vrijgegeven",
-        "time": ""
-      },
-      {
-        "id": "f27",
-        "name": "Boeking buiten openingstijden blokkeren",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Datum/tijd niet selecteerbaar in widget, foutmelding bij directe API-aanroep",
-        "time": ""
-      },
-      {
-        "id": "f28",
-        "name": "Reservering met speciale wensen",
-        "status": "test",
-        "priority": "normal",
-        "notes": "Opmerking zichtbaar in dashboard voor restaurantmedewerker",
-        "time": ""
-      },
-      {
-        "id": "f29",
-        "name": "Groepsreservering (grote tafel)",
-        "status": "test",
-        "priority": "high",
-        "notes": "Systeem controleert of capaciteit toereikend is voor groep",
-        "time": ""
-      },
-      {
-        "id": "f30",
-        "name": "Reserveringsoverzicht filteren en zoeken",
-        "status": "test",
-        "priority": "normal",
-        "notes": "Filter op datum, naam, status — correct resultaat snel (&lt;1 sec)",
-        "time": ""
-      },
-      {
-        "id": "f31",
-        "name": "No-show markeren",
-        "status": "test",
-        "priority": "normal",
-        "notes": "Status bijgewerkt, slot blijft bezet (was al verstreken)",
-        "time": ""
-      }
-    ]
-  },
-  {
-    "id": "m4",
-    "title": "Beschikbaarheid & Agenda",
-    "icon": "🗓",
-    "features": [
-      {
-        "id": "f32",
-        "name": "Beschikbare tijdslots tonen in widget",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Alleen tijdslots binnen openingstijden zichtbaar, volle slots grijs",
-        "time": ""
-      },
-      {
-        "id": "f33",
-        "name": "Real-time update na boeking",
-        "status": "test",
-        "priority": "high",
-        "notes": "Browser A toont slot als bezet zonder handmatig herladen",
-        "time": ""
-      },
-      {
-        "id": "f34",
-        "name": "Agenda-overzicht dag/week/maand",
-        "status": "live",
-        "priority": "normal",
-        "notes": "Kalender en tijdlijn gebouwd, inclusief splitscreen-weergave",
-        "time": ""
-      },
-      {
-        "id": "f35",
-        "name": "Beschikbaarheid na annulering",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Vrijgekomen slot toont weer als beschikbaar",
-        "time": ""
-      },
-      {
-        "id": "f36",
-        "name": "Buffer tussen reserveringen",
-        "status": "test",
-        "priority": "high",
-        "notes": "Bufferslot geblokkeerd als buffer actief is",
-        "time": ""
-      },
-      {
-        "id": "f37",
-        "name": "Maximale boekingstermijn",
-        "status": "test",
-        "priority": "normal",
-        "notes": "Data buiten termijn niet selecteerbaar in widget",
-        "time": ""
-      },
-      {
-        "id": "f38",
-        "name": "Kleurlegenda op tijdlijn en plattegrond",
-        "status": "bug",
-        "priority": "high",
-        "notes": "Legenda ontbreekt — gebruikers weten niet wat paars, groen, zwart betekent",
-        "time": ""
-      }
-    ]
-  },
-  {
-    "id": "m5",
-    "title": "E-mail Notificaties",
-    "icon": "📧",
-    "features": [
-      {
-        "id": "f39",
-        "name": "Bevestigingsmail na nieuwe reservering (gast)",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Mail ontvangen binnen 30 sec, correcte datum/tijd/naam, geldige annuleringslink",
-        "time": ""
-      },
-      {
-        "id": "f40",
-        "name": "Bevestigingsmail naar restaurant",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Restaurant ontvangt notificatie met gastgegevens",
-        "time": ""
-      },
-      {
-        "id": "f41",
-        "name": "Herinneringsmail (24 uur van tevoren)",
-        "status": "test",
-        "priority": "high",
-        "notes": "Herinnering verstuurd met correcte gegevens en annuleringsoptie",
-        "time": ""
-      },
-      {
-        "id": "f42",
-        "name": "Annuleringsmail na annulering",
-        "status": "test",
-        "priority": "high",
-        "notes": "Annuleringsbevestiging ontvangen met correcte details",
-        "time": ""
-      },
-      {
-        "id": "f43",
-        "name": "Wijzigingsmail na aanpassing",
-        "status": "test",
-        "priority": "high",
-        "notes": "Mail toont nieuwe én oude datum/tijd",
-        "time": ""
-      },
-      {
-        "id": "f44",
-        "name": "Mail bij ongeldig e-mailadres",
-        "status": "test",
-        "priority": "high",
-        "notes": "Validatiefout vóór opslag, geen crash of stille fout",
-        "time": ""
-      },
-      {
-        "id": "f45",
-        "name": "Mail niet in spam (SPF/DKIM)",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Mail arriveert in inbox bij Gmail, Outlook en iCloud — SPF/DKIM correct geconfigureerd",
-        "time": ""
-      },
-      {
-        "id": "f46",
-        "name": "Annuleringslink werkt eenmalig",
-        "status": "test",
-        "priority": "high",
-        "notes": "Eerste klik annuleert, tweede klik geeft \"al geannuleerd\" melding",
-        "time": ""
-      }
-    ]
-  },
-  {
-    "id": "m6",
-    "title": "Stripe & Abonnementen",
-    "icon": "💳",
-    "features": [
-      {
-        "id": "f47",
-        "name": "Gratis proefperiode starten",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Trial actief, alle features toegankelijk, einddatum zichtbaar",
-        "time": ""
-      },
-      {
-        "id": "f48",
-        "name": "Betaald abonnement afsluiten",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Betaling geslaagd, abonnement actief in Stripe en Firebase, features ontgrendeld",
-        "time": ""
-      },
-      {
-        "id": "f49",
-        "name": "Webhook: payment_intent.succeeded",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Firebase bijgewerkt naar \"actief\" abonnement binnen 5 sec",
-        "time": ""
-      },
-      {
-        "id": "f50",
-        "name": "Webhook: invoice.payment_failed",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Restaurant krijgt waarschuwing, toegang niet direct geblokkeerd (grace period)",
-        "time": ""
-      },
-      {
-        "id": "f51",
-        "name": "Abonnement opzeggen",
-        "status": "test",
-        "priority": "high",
-        "notes": "Opzegging gepland voor einde periode, bevestigingsmail",
-        "time": ""
-      },
-      {
-        "id": "f52",
-        "name": "Verlopen abonnement — toegangsbeperking",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Blokkering met upgrade-prompt, bestaande data nog zichtbaar",
-        "time": ""
-      },
-      {
-        "id": "f53",
-        "name": "Betaling met geweigerde kaart",
-        "status": "test",
-        "priority": "high",
-        "notes": "Duidelijke foutmelding, geen abonnement aangemaakt",
-        "time": ""
-      },
-      {
-        "id": "f54",
-        "name": "Factuurgeschiedenis inzien",
-        "status": "test",
-        "priority": "normal",
-        "notes": "Alle facturen zichtbaar met downloadlink als PDF",
-        "time": ""
-      }
-    ]
-  },
-  {
-    "id": "m7",
-    "title": "Boekingswidget (Embeddable)",
-    "icon": "🔌",
-    "features": [
-      {
-        "id": "f55",
-        "name": "Widget laden op externe website",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Widget laadt correct in Chrome, Firefox en Safari — geen console errors",
-        "time": ""
-      },
-      {
-        "id": "f56",
-        "name": "Widget op mobiel (iOS Safari)",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Volledig functioneel op mobiel, geen layout-problemen",
-        "time": ""
-      },
-      {
-        "id": "f57",
-        "name": "Widget op mobiel (Android Chrome)",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Volledig functioneel, toetsenbord pushed layout niet kapot",
-        "time": ""
-      },
-      {
-        "id": "f58",
-        "name": "Widget met restaurant-branding",
-        "status": "test",
-        "priority": "normal",
-        "notes": "Widget toont correcte kleur en logo indien ingesteld",
-        "time": ""
-      },
-      {
-        "id": "f59",
-        "name": "Widget bij geen beschikbaarheid",
-        "status": "test",
-        "priority": "high",
-        "notes": "\"Geen beschikbaarheid\" melding, suggestie voor andere dag",
-        "time": ""
-      },
-      {
-        "id": "f60",
-        "name": "Widget blokkeert bij verlopen abonnement",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Widget toont vriendelijke melding of is verborgen, geen crash",
-        "time": ""
-      },
-      {
-        "id": "f61",
-        "name": "Widget laadsnelheid",
-        "status": "test",
-        "priority": "high",
-        "notes": "Bruikbaar binnen 3 seconden op trage verbinding (3G throttling)",
-        "time": ""
-      },
-      {
-        "id": "f62",
-        "name": "Widget preview in dashboard",
-        "status": "live",
-        "priority": "normal",
-        "notes": "Route /widget-preview aanwezig in codebase",
-        "time": ""
-      },
-      {
-        "id": "f63",
-        "name": "Widget iframe-integratie",
-        "status": "live",
-        "priority": "high",
-        "notes": "Gemerged 22 jun (PR #42) — widget kan nu ook via iframe ingebed worden op externe sites",
-        "time": ""
-      },
-      {
-        "id": "f64",
-        "name": "Widget aanpasbare UI (uitgebreid)",
-        "status": "live",
-        "priority": "normal",
-        "notes": "Gemerged 22 jun (PR #42) — uitgebreider customization systeem voor widget-stijl en UI",
-        "time": ""
-      }
-    ]
-  },
-  {
-    "id": "m8",
-    "title": "Gastenbeheer & CRM",
-    "icon": "👤",
-    "features": [
-      {
-        "id": "f65",
-        "name": "Gastprofiel automatisch aanmaken",
-        "status": "test",
-        "priority": "high",
-        "notes": "Nieuw gastprofiel aangemaakt met naam, e-mail, datum eerste bezoek",
-        "time": ""
-      },
-      {
-        "id": "f66",
-        "name": "Bestaande gast herkend bij nieuwe boeking",
-        "status": "test",
-        "priority": "high",
-        "notes": "Nieuwe reservering gekoppeld aan bestaand profiel, bezoekteller +1",
-        "time": ""
-      },
-      {
-        "id": "f67",
-        "name": "Notitie toevoegen aan gast",
-        "status": "test",
-        "priority": "normal",
-        "notes": "Notitie opgeslagen, zichtbaar bij volgende reservering van die gast",
-        "time": ""
-      },
-      {
-        "id": "f68",
-        "name": "Reserveringshistorie per gast",
-        "status": "test",
-        "priority": "normal",
-        "notes": "Alle eerdere reserveringen chronologisch zichtbaar",
-        "time": ""
-      },
-      {
-        "id": "f69",
-        "name": "Gasten zoeken en filteren",
-        "status": "test",
-        "priority": "normal",
-        "notes": "Zoeken op naam, e-mail, filter op \"meest bezocht\" — correct &amp; snel",
-        "time": ""
-      },
-      {
-        "id": "f70",
-        "name": "Gastenbeheer sectie in dashboard",
-        "status": "live",
-        "priority": "normal",
-        "notes": "Route /dashboard/guests aanwezig in codebase",
-        "time": ""
-      }
-    ]
-  },
-  {
-    "id": "m9",
-    "title": "Beveiliging",
-    "icon": "🛡",
-    "features": [
-      {
-        "id": "f71",
-        "name": "Firebase Security Rules — lees-isolatie",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Toegang geweigerd, 403 error — data van ander restaurant niet leesbaar",
-        "time": ""
-      },
-      {
-        "id": "f72",
-        "name": "Firebase Security Rules — schrijf-isolatie",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Schrijftoegang geweigerd naar ander restaurant-ID",
-        "time": ""
-      },
-      {
-        "id": "f73",
-        "name": "Stripe webhook signature verificatie",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Nep-webhook geweigerd (400/401), geen verwerking",
-        "time": ""
-      },
-      {
-        "id": "f74",
-        "name": "Rate limiting op boekingsformulier",
-        "status": "test",
-        "priority": "high",
-        "notes": "Rate limiting actief na x pogingen, foutmelding zonder crash",
-        "time": ""
-      },
-      {
-        "id": "f75",
-        "name": "Input validatie — XSS in naamveld",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Script wordt niet uitgevoerd, tekst wordt gesanitized weergegeven",
-        "time": ""
-      },
-      {
-        "id": "f76",
-        "name": "Annuleringslinks niet raadbaar",
-        "status": "test",
-        "priority": "high",
-        "notes": "Token is cryptografisch sterk (UUID v4 of JWT), niet te brute-forcen",
-        "time": ""
-      },
-      {
-        "id": "f77",
-        "name": "HTTPS afdwingen",
-        "status": "test",
-        "priority": "high",
-        "notes": "Automatische redirect naar HTTPS",
-        "time": ""
-      },
-      {
-        "id": "f78",
-        "name": "Sessiebeheer na wachtwoordwijziging",
-        "status": "test",
-        "priority": "high",
-        "notes": "Andere sessies ongeldig gemaakt na wachtwoordwijziging",
-        "time": ""
-      }
-    ]
-  },
-  {
-    "id": "m10",
-    "title": "Performance & Betrouwbaarheid",
-    "icon": "⚡",
-    "features": [
-      {
-        "id": "f79",
-        "name": "Dashboard laadtijd",
-        "status": "test",
-        "priority": "high",
-        "notes": "Dashboard laadt onder 2 seconden, ook met 100+ reserveringen",
-        "time": ""
-      },
-      {
-        "id": "f80",
-        "name": "Gedrag bij Firebase-verbindingsfout",
-        "status": "test",
-        "priority": "high",
-        "notes": "Vriendelijke foutmelding, geen crash, herstel bij herverbinding",
-        "time": ""
-      },
-      {
-        "id": "f81",
-        "name": "Gedrag bij Stripe-uitval",
-        "status": "test",
-        "priority": "high",
-        "notes": "Duidelijke foutmelding, geen kapotte state in Firebase",
-        "time": ""
-      },
-      {
-        "id": "f82",
-        "name": "Gelijktijdige gebruikers",
-        "status": "test",
-        "priority": "critical",
-        "notes": "10 gelijktijdige reserveringen op zelfde restaurant — geen dubbele boekingen, data-integriteit OK",
-        "time": ""
-      },
-      {
-        "id": "f83",
-        "name": "Grote hoeveelheid reserveringen",
-        "status": "test",
-        "priority": "normal",
-        "notes": "500+ reserveringen laden — paginering werkt, pagina niet traag",
-        "time": ""
-      },
-      {
-        "id": "f84",
-        "name": "Browser-refresh tijdens boeking",
-        "status": "test",
-        "priority": "high",
-        "notes": "Geen gedeeltelijke/corrupte reservering aangemaakt",
-        "time": ""
-      }
-    ]
-  },
-  {
-    "id": "m11",
-    "title": "Plattegrond & Tafels",
-    "icon": "🗺",
-    "features": [
-      {
-        "id": "f85",
-        "name": "Tafelindeling met plattegrond",
-        "status": "live",
-        "priority": "normal",
-        "notes": "Visueel beheerpaneel voor tafels aanwezig in dashboard",
-        "time": ""
-      },
-      {
-        "id": "f86",
-        "name": "Tafels aanmaken en bewerken",
-        "status": "live",
-        "priority": "normal",
-        "notes": "Instellingen plattegrond en tafels aanwezig",
-        "time": ""
-      },
-      {
-        "id": "f87",
-        "name": "Plattegrond verspringt bij sidebar",
-        "status": "bug",
-        "priority": "high",
-        "notes": "Bij openen/sluiten reserveringspaneel verandert sidebar de contentbreedte — plattegrond verspringt",
-        "time": ""
-      },
-      {
-        "id": "f88",
-        "name": "Tafelposities bij afwijkende aspect ratio",
-        "status": "bug",
-        "priority": "high",
-        "notes": "Plattegrondafbeelding met afwijkende aspect ratio schaalt tafels verkeerd — tafels op verkeerde positie",
-        "time": ""
-      },
-      {
-        "id": "f89",
-        "name": "Gekoppelde tafels — \"Aan tafel\" verwijdert tweede tafel",
-        "status": "bug",
-        "priority": "high",
-        "notes": "Bug bij table combining: \"Aan tafel\" actie verwijdert de tweede gekoppelde tafel",
-        "time": ""
-      },
-      {
-        "id": "f90",
-        "name": "Smart Seating (automatische tafelkoppeling)",
-        "status": "wip",
-        "priority": "normal",
-        "notes": "BOUWPLAN_SMART_SEATING.md aanwezig — automatisch tafels combineren op basis van groepsgrootte",
-        "time": ""
-      },
-      {
-        "id": "f91",
-        "name": "Tafelcombinaties (handmatig)",
-        "status": "wip",
-        "priority": "normal",
-        "notes": "BOUWPLAN_TABLE_COMBINING.md aanwezig",
-        "time": ""
-      }
-    ]
-  },
-  {
-    "id": "m12",
-    "title": "Groepen & Zalen (module)",
-    "icon": "🏛",
-    "features": [
-      {
-        "id": "f92",
-        "name": "Zaalinstellingen (capaciteit, prijs, foto, BTW)",
-        "status": "live",
-        "priority": "normal",
-        "notes": "Configuratie per zaal aanwezig",
-        "time": ""
-      },
-      {
-        "id": "f93",
-        "name": "Producten en arrangementen per zaal",
-        "status": "live",
-        "priority": "normal",
-        "notes": "Configureerbaar per zaal",
-        "time": ""
-      },
-      {
-        "id": "f94",
-        "name": "Evenementenwidget voor op de website",
-        "status": "live",
-        "priority": "high",
-        "notes": "Widget filtert zalen op capaciteit",
-        "time": ""
-      },
-      {
-        "id": "f95",
-        "name": "Offertegenerator met eigen huisstijl",
-        "status": "live",
-        "priority": "high",
-        "notes": "Inclusief logo, restaurantfoto en BTW-berekening",
-        "time": ""
-      },
-      {
-        "id": "f96",
-        "name": "Klant accordeert/wijst af per mail",
-        "status": "live",
-        "priority": "high",
-        "notes": "Automatische bevestigingsmail + accordeer/afwijs-flow",
-        "time": ""
-      },
-      {
-        "id": "f97",
-        "name": "Factuur aanmaken na akkoord",
-        "status": "live",
-        "priority": "high",
-        "notes": "Aanbetaling of deelfacturen mogelijk",
-        "time": ""
-      },
-      {
-        "id": "f98",
-        "name": "Klantberichten via eigen dashboard",
-        "status": "live",
-        "priority": "normal",
-        "notes": "Klant kan berichten sturen via eigen portaal",
-        "time": ""
-      },
-      {
-        "id": "f99",
-        "name": "Omzetoverzicht exporteren als CSV",
-        "status": "live",
-        "priority": "normal",
-        "notes": "Export aanwezig",
-        "time": ""
-      },
-      {
-        "id": "f100",
-        "name": "Mollie/Stripe betaallink koppelen",
-        "status": "todo",
-        "priority": "high",
-        "notes": "Mollie testaccount bij Amber, Revie koppelt. BOUWPLAN_PAYMENTS_V1.md aanwezig.",
-        "time": ""
-      },
-      {
-        "id": "f101",
-        "name": "Koppeling centraal overzicht-dashboard",
-        "status": "todo",
-        "priority": "high",
-        "notes": "Groepsboekingen zijn nu los van het centrale reserveringsoverzicht",
-        "time": ""
-      },
-      {
-        "id": "f102",
-        "name": "\"Keuken informeren\"-knop",
-        "status": "todo",
-        "priority": "normal",
-        "notes": "Werkblad met gerechten + aantallen voor medewerkers, vanuit goedgekeurde boeking",
-        "time": ""
-      },
-      {
-        "id": "f103",
-        "name": "Taakaanmaak vanuit goedgekeurde groepsboeking",
-        "status": "todo",
-        "priority": "normal",
-        "notes": "Automatisch taken aanmaken voor team na akkoord klant",
-        "time": ""
-      },
-      {
-        "id": "f104",
-        "name": "Maximum gasten instelling reguliere reserveringen",
-        "status": "todo",
-        "priority": "high",
-        "notes": "Boven bijv. 10 personen automatisch doorverwijzen naar groepen-widget",
-        "time": ""
-      },
-      {
-        "id": "f105",
-        "name": "Groepen Simple Mode — onboarding keuzescherm (Sprint GS-1)",
-        "status": "todo",
-        "priority": "high",
-        "notes": "Nieuw BOUWPLAN_GROUPS_SIMPLE.md (22 jun). Keuzescherm bij eerste activering: \"Zalen &amp; arrangementen\" vs \"Aanvragen op maat\". Schrijft groupsMode naar Firestore. Bestaande klanten krijgen automatisch \"spaces\".",
-        "time": ""
-      },
-      {
-        "id": "f106",
-        "name": "Groepen Simple Mode — widget aanvraagflow (Sprint GS-2)",
-        "status": "todo",
-        "priority": "high",
-        "notes": "Vereenvoudigde widget: gast vult eventtype, datum, gasten en vrije wensen in. Geen zaal- of arrangementkeuze. Bevestigingsmail gast + notificatie restaurant. Geschikt voor restaurants die het hele pand verhuren (bijv. Applaus-type).",
-        "time": ""
-      },
-      {
-        "id": "f107",
-        "name": "Groepen Simple Mode — dashboard aanpassingen (Sprint GS-3)",
-        "status": "todo",
-        "priority": "normal",
-        "notes": "In simple mode: tabs Zalen, Producten, Arrangementen en Planning verbergen. Lege offerte-editor met \"Regel toevoegen\". Kolom \"Zaal\" in boekingenoverzicht verbergen. Offerte/factuur-flow zelf blijft identiek aan spaces-modus.",
-        "time": ""
-      }
-    ]
-  },
-  {
-    "id": "m13",
-    "title": "Cadeaubonnen (module)",
-    "icon": "🎁",
-    "features": [
-      {
-        "id": "f108",
-        "name": "Cadeaubon aanmaken en versturen",
-        "status": "wip",
-        "priority": "normal",
-        "notes": "Cees werkt aan bugfix-branch (cadeaubonnen-bugfixes). Nog niet klaar voor merge.",
-        "time": ""
-      },
-      {
-        "id": "f109",
-        "name": "Ingewisselde bon blijft op \"Actief\"",
-        "status": "bug",
-        "priority": "high",
-        "notes": "Status wordt na inwisseling niet bijgewerkt naar \"Gebruikt\"",
-        "time": ""
-      },
-      {
-        "id": "f110",
-        "name": "Gedeeltelijke inwisseling",
-        "status": "bug",
-        "priority": "high",
-        "notes": "Geen ondersteuning voor bijv. €50 van €100 gebruiken — moet gebouwd worden",
-        "time": ""
-      },
-      {
-        "id": "f111",
-        "name": "Cadeaubon zichtbaar in reserveringsoverzicht",
-        "status": "bug",
-        "priority": "normal",
-        "notes": "In het reserveringsoverzicht is niet zichtbaar dat er met cadeaubon betaald is",
-        "time": ""
-      }
-    ]
-  },
-  {
-    "id": "m14",
-    "title": "Onboarding",
-    "icon": "🚀",
-    "features": [
-      {
-        "id": "f112",
-        "name": "Multi-stap onboarding wizard",
-        "status": "live",
-        "priority": "high",
-        "notes": "Route /onboarding aanwezig, wizard voor bedrijf en locatie",
-        "time": ""
-      },
-      {
-        "id": "f113",
-        "name": "Onboarding flow volledig doorlopen",
-        "status": "test",
-        "priority": "critical",
-        "notes": "Nieuwe klant moet in max. 1 uur live kunnen gaan — einde-tot-einde testen",
-        "time": ""
-      },
-      {
-        "id": "f114",
-        "name": "Widget-installatiegids (standalone)",
-        "status": "live",
-        "priority": "normal",
-        "notes": "Instructies voor klant om widget zelf te plaatsen",
-        "time": ""
-      },
-      {
-        "id": "f115",
-        "name": "Team uitnodigen tijdens onboarding",
-        "status": "todo",
-        "priority": "normal",
-        "notes": "Teamfunctionaliteit net toegevoegd (21 jun 2026), integratie in onboarding nog open",
-        "time": ""
-      }
-    ]
-  },
-  {
-    "id": "m15",
-    "title": "Teambeheer",
-    "icon": "👥",
-    "features": [
-      {
-        "id": "f116",
-        "name": "Teamleden toevoegen en uitnodigen",
-        "status": "wip",
-        "priority": "high",
-        "notes": "BOUWPLAN_TEAM.md aanwezig, code gecommit op 21 jun 2026",
-        "time": ""
-      },
-      {
-        "id": "f117",
-        "name": "Uitnodiging accepteren via e-mail",
-        "status": "wip",
-        "priority": "high",
-        "notes": "Route /accept-invite aanwezig",
-        "time": ""
-      },
-      {
-        "id": "f118",
-        "name": "Rolbeheer (eigenaar vs medewerker)",
-        "status": "todo",
-        "priority": "normal",
-        "notes": "Rolgebaseerde toegangsrechten per teamlid",
-        "time": ""
-      }
-    ]
-  },
-  {
-    "id": "m16",
-    "title": "Arrangementen (module)",
-    "icon": "🍽",
-    "features": [
-      {
-        "id": "f119",
-        "name": "Arrangementen aanmaken per restaurant",
-        "status": "todo",
-        "priority": "normal",
-        "notes": "BOUWPLAN_ARRANGEMENTS.md aanwezig. Module nog volledig te bouwen.",
-        "time": ""
-      },
-      {
-        "id": "f120",
-        "name": "Arrangement koppelen aan reservering",
-        "status": "todo",
-        "priority": "normal",
-        "notes": "Gast kiest arrangement tijdens het boeken",
-        "time": ""
-      },
-      {
-        "id": "f121",
-        "name": "Arrangementoverzicht in dashboard",
-        "status": "todo",
-        "priority": "normal",
-        "notes": "Inzicht voor restaurant welke arrangementen geboekt zijn",
-        "time": ""
-      }
-    ]
-  }
-];
+    {
+      "id": "m1",
+      "title": "Authenticatie & Toegang",
+      "icon": "🔐",
+      "features": [
+        {
+          "id": "auth-core",
+          "name": "Registratie, inloggen en toegangsbeveiliging",
+          "status": "review",
+          "priority": "launch",
+          "notes": "Gebouwd volgens de oude lijst; nog als geheel verifiëren met de releasechecklist."
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "Restaurantprofiel & Instellingen",
+      "icon": "🏪",
+      "features": [
+        {
+          "id": "restaurant-core",
+          "name": "Profiel, openingstijden, capaciteit en sluitingsdagen",
+          "status": "review",
+          "priority": "launch",
+          "notes": "Gebouwd volgens de oude lijst; functioneel en end-to-end verifiëren."
+        },
+        {
+          "id": "f16",
+          "name": "Restaurantselector in instellingen verbeteren",
+          "status": "bug",
+          "priority": "next",
+          "notes": "Selector is te klein en daardoor lastig te gebruiken."
+        },
+        {
+          "id": "f17",
+          "name": "Branding en uitgebreide widgetstijl",
+          "status": "live",
+          "priority": "none",
+          "notes": "Eigen kleuren, logo en uitgebreide widgetweergave zijn gebouwd."
+        },
+        {
+          "id": "f18",
+          "name": "Widget-info en installatie-instructies",
+          "status": "live",
+          "priority": "none",
+          "notes": "Insluitcode en instructies zijn beschikbaar voor klanten."
+        },
+        {
+          "id": "f19",
+          "name": "Privacy-instellingen per locatie",
+          "status": "live",
+          "priority": "none",
+          "notes": "Privacy-pagina per restaurant is aanwezig."
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "title": "Reserveringen — Kernproduct",
+      "icon": "📅",
+      "features": [
+        {
+          "id": "reservations-core",
+          "name": "Aanmaken, wijzigen, annuleren en beheren van reserveringen",
+          "status": "review",
+          "priority": "launch",
+          "notes": "De kernflow is gebouwd volgens de oude lijst; vrijgave hangt af van de releasechecklist."
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "title": "Beschikbaarheid & Agenda",
+      "icon": "🗓",
+      "features": [
+        {
+          "id": "availability-core",
+          "name": "Beschikbaarheid, capaciteit, buffers en boekingstermijn",
+          "status": "review",
+          "priority": "launch",
+          "notes": "Samengevoegd uit overlappende tijdslot- en capaciteitspunten; nog integraal verifiëren."
+        },
+        {
+          "id": "f34",
+          "name": "Agenda-overzicht dag, week en maand",
+          "status": "live",
+          "priority": "none",
+          "notes": "Kalender, tijdlijn en splitscreen-weergave zijn gebouwd."
+        },
+        {
+          "id": "f38",
+          "name": "Kleurlegenda voor tijdlijn en plattegrond",
+          "status": "bug",
+          "priority": "next",
+          "notes": "Maak de betekenis van alle gebruikte kleuren zichtbaar."
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "title": "E-mailnotificaties",
+      "icon": "📧",
+      "features": [
+        {
+          "id": "email-core",
+          "name": "Bevestigingen, wijzigingen, annuleringen en herinneringen",
+          "status": "review",
+          "priority": "launch",
+          "notes": "Gebouwd volgens de oude lijst; verifieer inhoud, eenmalige links en bezorging via SPF, DKIM en DMARC."
+        }
+      ]
+    },
+    {
+      "id": "m6",
+      "title": "Abonnementen & Betalingen",
+      "icon": "💳",
+      "features": [
+        {
+          "id": "billing-core",
+          "name": "Proefperiode, abonnementen, webhooks en facturen",
+          "status": "review",
+          "priority": "next",
+          "notes": "Alleen lanceringskritiek wanneer abonnementen nu commercieel nodig zijn; gebruik een overgangsperiode bij mislukte betalingen."
+        }
+      ]
+    },
+    {
+      "id": "m7",
+      "title": "Boekingswidget",
+      "icon": "🔌",
+      "features": [
+        {
+          "id": "widget-runtime",
+          "name": "Widgetgedrag op mobiel, browsers en bij geen beschikbaarheid",
+          "status": "review",
+          "priority": "launch",
+          "notes": "Gebouwd volgens de oude lijst; compatibiliteit en prestaties nog volgens de releasechecklist verifiëren."
+        },
+        {
+          "id": "f62",
+          "name": "Widgetpreview in dashboard",
+          "status": "live",
+          "priority": "none",
+          "notes": "Previewroute is aanwezig."
+        },
+        {
+          "id": "f63",
+          "name": "Widget extern insluiten via iframe",
+          "status": "live",
+          "priority": "none",
+          "notes": "Externe iframe-integratie is gebouwd."
+        }
+      ]
+    },
+    {
+      "id": "m8",
+      "title": "Gastenbeheer & CRM",
+      "icon": "👥",
+      "features": [
+        {
+          "id": "crm-core",
+          "name": "Gastprofielen, herkenning, notities en historie",
+          "status": "review",
+          "priority": "next",
+          "notes": "Gebouwd volgens de oude lijst; gegevenskoppeling en zoekgedrag nog integraal verifiëren."
+        },
+        {
+          "id": "f70",
+          "name": "Gastenbeheer in het dashboard",
+          "status": "live",
+          "priority": "none",
+          "notes": "Dashboardsectie voor gastenbeheer is aanwezig."
+        }
+      ]
+    },
+    {
+      "id": "m9",
+      "title": "Beveiliging & Betrouwbaarheid",
+      "icon": "🛡️",
+      "features": [
+        {
+          "id": "security-release",
+          "name": "Tenant-isolatie, invoervalidatie, rate limiting en sessiebeheer",
+          "status": "review",
+          "priority": "launch",
+          "notes": "Technische release-eisen; gebruik eenmalige, aflopende en niet te raden tokens voor gastacties."
+        },
+        {
+          "id": "reliability-release",
+          "name": "Gelijktijdigheid, foutafhandeling, herstel en gegevensintegriteit",
+          "status": "review",
+          "priority": "launch",
+          "notes": "Samengevoegd uit dubbele racecondition- en prestatietests."
+        }
+      ]
+    },
+    {
+      "id": "m11",
+      "title": "Plattegrond & Tafels",
+      "icon": "🍽️",
+      "features": [
+        {
+          "id": "f85",
+          "name": "Tafelindeling met visuele plattegrond",
+          "status": "live",
+          "priority": "none",
+          "notes": "Visueel beheerpaneel voor tafels is aanwezig."
+        },
+        {
+          "id": "f86",
+          "name": "Tafels aanmaken en bewerken",
+          "status": "live",
+          "priority": "none",
+          "notes": "Tafelinstellingen zijn aanwezig."
+        },
+        {
+          "id": "f87",
+          "name": "Plattegrond stabiel houden bij openen van sidebar",
+          "status": "bug",
+          "priority": "launch",
+          "notes": "De contentbreedte verandert en laat de plattegrond verspringen."
+        },
+        {
+          "id": "f88",
+          "name": "Tafelposities corrigeren bij afwijkende beeldverhouding",
+          "status": "bug",
+          "priority": "launch",
+          "notes": "Tafels schalen nu verkeerd bij plattegronden met een andere beeldverhouding."
+        },
+        {
+          "id": "f89",
+          "name": "Gekoppelde tafels behouden bij actie “Aan tafel”",
+          "status": "bug",
+          "priority": "launch",
+          "notes": "De tweede gekoppelde tafel wordt ten onrechte verwijderd."
+        },
+        {
+          "id": "f90",
+          "name": "Smart Seating: automatisch tafels combineren",
+          "status": "wip",
+          "priority": "later",
+          "notes": "Automatisch passende tafelcombinaties voorstellen op basis van groepsgrootte."
+        },
+        {
+          "id": "f91",
+          "name": "Handmatige tafelcombinaties",
+          "status": "wip",
+          "priority": "next",
+          "notes": "Handmatig tafels combineren en de combinatie veilig beheren."
+        }
+      ]
+    },
+    {
+      "id": "m12",
+      "title": "Groepen & Zalen",
+      "icon": "🏛️",
+      "features": [
+        {
+          "id": "f92",
+          "name": "Zaalinstellingen",
+          "status": "live",
+          "priority": "none",
+          "notes": "Capaciteit, prijs, foto en btw zijn per zaal configureerbaar."
+        },
+        {
+          "id": "f93",
+          "name": "Producten en arrangementen per zaal",
+          "status": "live",
+          "priority": "none",
+          "notes": "Producten en arrangementen zijn per zaal configureerbaar."
+        },
+        {
+          "id": "f94",
+          "name": "Evenementenwidget",
+          "status": "live",
+          "priority": "none",
+          "notes": "Widget filtert zalen op capaciteit."
+        },
+        {
+          "id": "f95",
+          "name": "Offertegenerator in eigen huisstijl",
+          "status": "live",
+          "priority": "none",
+          "notes": "Inclusief logo, restaurantfoto en btw-berekening."
+        },
+        {
+          "id": "f96",
+          "name": "Offerte per e-mail accepteren of afwijzen",
+          "status": "live",
+          "priority": "none",
+          "notes": "Bevestigingsmail en akkoord-/afwijsflow zijn aanwezig."
+        },
+        {
+          "id": "f97",
+          "name": "Factuur na akkoord",
+          "status": "live",
+          "priority": "none",
+          "notes": "Aanbetaling en deelfacturen zijn mogelijk."
+        },
+        {
+          "id": "f98",
+          "name": "Klantberichten via eigen portaal",
+          "status": "live",
+          "priority": "none",
+          "notes": "Klanten kunnen berichten sturen vanuit hun portaal."
+        },
+        {
+          "id": "f99",
+          "name": "Omzetoverzicht exporteren als CSV",
+          "status": "live",
+          "priority": "none",
+          "notes": "CSV-export is aanwezig."
+        },
+        {
+          "id": "f100",
+          "name": "Betaallink voor groepsboekingen",
+          "status": "todo",
+          "priority": "next",
+          "notes": "Mollie of Stripe koppelen aan de offerte- en factuurflow."
+        },
+        {
+          "id": "f101",
+          "name": "Groepsboekingen in centraal reserveringsoverzicht",
+          "status": "todo",
+          "priority": "next",
+          "notes": "Groepsboekingen zijn nu nog los van het centrale overzicht."
+        },
+        {
+          "id": "group-operations",
+          "name": "Keukenwerkblad en teamtaken vanuit groepsboeking",
+          "status": "todo",
+          "priority": "later",
+          "notes": "Bundelt de oude keukenknop en automatische taakcreatie tot één operationele workflow."
+        },
+        {
+          "id": "f104",
+          "name": "Grote groepen doorsturen naar groepenwidget",
+          "status": "todo",
+          "priority": "next",
+          "notes": "Stuur reserveringen boven het ingestelde maximum automatisch naar de juiste aanvraagflow."
+        },
+        {
+          "id": "groups-simple-mode",
+          "name": "Groepen Simple Mode",
+          "status": "todo",
+          "priority": "later",
+          "notes": "Eén epic voor onboardingkeuze, eenvoudige aanvraagwidget en aangepaste dashboardweergave."
+        }
+      ]
+    },
+    {
+      "id": "m13",
+      "title": "Cadeaubonnen",
+      "icon": "🎁",
+      "features": [
+        {
+          "id": "f108",
+          "name": "Cadeaubon aanmaken en versturen",
+          "status": "wip",
+          "priority": "next",
+          "notes": "Basisflow afmaken voordat de module als beschikbaar wordt gemarkeerd."
+        },
+        {
+          "id": "f109",
+          "name": "Ingewisselde bon als gebruikt markeren",
+          "status": "bug",
+          "priority": "launch",
+          "notes": "Status blijft nu ten onrechte op Actief staan."
+        },
+        {
+          "id": "f110",
+          "name": "Gedeeltelijke inwisseling ondersteunen",
+          "status": "bug",
+          "priority": "next",
+          "notes": "Bewaar het resterende saldo na een gedeeltelijke betaling."
+        },
+        {
+          "id": "f111",
+          "name": "Cadeaubongebruik tonen bij reservering",
+          "status": "bug",
+          "priority": "next",
+          "notes": "Maak in het reserveringsoverzicht zichtbaar dat een cadeaubon is gebruikt."
+        }
+      ]
+    },
+    {
+      "id": "m14",
+      "title": "Onboarding",
+      "icon": "🚀",
+      "features": [
+        {
+          "id": "f112",
+          "name": "Meer-stappen onboardingwizard",
+          "status": "live",
+          "priority": "none",
+          "notes": "Wizard voor bedrijf en locatie is aanwezig."
+        },
+        {
+          "id": "onboarding-review",
+          "name": "Volledige onboarding verifiëren",
+          "status": "review",
+          "priority": "launch",
+          "notes": "Doel: een nieuwe klant kan zonder hulp snel en foutloos live gaan."
+        },
+        {
+          "id": "f114",
+          "name": "Zelfstandige widget-installatiegids",
+          "status": "live",
+          "priority": "none",
+          "notes": "Installatie-instructies zijn beschikbaar."
+        }
+      ]
+    },
+    {
+      "id": "m15",
+      "title": "Teambeheer",
+      "icon": "🤝",
+      "features": [
+        {
+          "id": "team-invites",
+          "name": "Teamleden uitnodigen en uitnodiging accepteren",
+          "status": "wip",
+          "priority": "next",
+          "notes": "Samengevoegd uit de dubbele uitnodigingspunten; acceptatieroute is aanwezig."
+        },
+        {
+          "id": "f115",
+          "name": "Team uitnodigen tijdens onboarding",
+          "status": "todo",
+          "priority": "later",
+          "notes": "Voeg teamuitnodigingen toe aan de onboardingflow."
+        },
+        {
+          "id": "f118",
+          "name": "Rolbeheer voor eigenaar en medewerker",
+          "status": "todo",
+          "priority": "next",
+          "notes": "Rolgebaseerde toegangsrechten per teamlid."
+        }
+      ]
+    },
+    {
+      "id": "m16",
+      "title": "Arrangementen",
+      "icon": "🥂",
+      "features": [
+        {
+          "id": "arrangements-module",
+          "name": "Arrangementenmodule",
+          "status": "todo",
+          "priority": "later",
+          "notes": "Eén epic voor arrangementen aanmaken, aan reserveringen koppelen en in het dashboard tonen."
+        }
+      ]
+    }
+  ];
 
   let state = { modules: [] };
   let activeStatusFilter = 'all';
@@ -2284,7 +1604,7 @@
   };
 
   window.updateCounts = function() {
-    const counts = { live: 0, test: 0, 'test-fail': 0, bug: 0, wip: 0, todo: 0 };
+    const counts = { live: 0, review: 0, bug: 0, wip: 0, todo: 0 };
     state.modules.forEach(module => {
       module.features.forEach(f => {
         if (counts[f.status] !== undefined) {
@@ -2293,38 +1613,14 @@
       });
     });
     document.getElementById('count-live').textContent = counts.live;
-    document.getElementById('count-test').textContent = counts.test;
-    document.getElementById('count-test-fail').textContent = counts['test-fail'];
+    document.getElementById('count-review').textContent = counts.review;
     document.getElementById('count-bug').textContent = counts.bug;
     document.getElementById('count-wip').textContent = counts.wip;
     document.getElementById('count-todo').textContent = counts.todo;
   };
 
-  window.updateTotalTime = function() {
-    let total = 0;
-    document.querySelectorAll('.time-input').forEach(input => {
-      const val = parseFloat(input.value);
-      if (!isNaN(val) && val > 0) {
-        total += val;
-      }
-    });
-    
-    // Afronden op max 2 decimalen om floating-point errors (bijv. 1.5999999999) te voorkomen
-    const roundedTotal = Number(total.toFixed(2));
-    document.getElementById('total-time').textContent = roundedTotal + 'u';
-  };
-
-  async function saveStateToCloud() {
-    // Save to localStorage
-    localStorage.setItem('feature-dashboard-state', JSON.stringify(state));
-    
-    // Save to Firestore
-    try {
-      await setDoc(dataDocRef, state);
-      console.log('State successfully saved to Firestore');
-    } catch (e) {
-      console.error('Error saving state to Firestore:', e);
-    }
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
 
   window.updateFeatureText = function(element, moduleId, featureId, field) {
@@ -2336,7 +1632,7 @@
     const newValue = element.textContent.trim();
     if (feature[field] !== newValue) {
       feature[field] = newValue;
-      saveStateToCloud();
+      saveState();
     }
   };
 
@@ -2353,29 +1649,9 @@
       // Update badge class dynamically to change colors immediately
       select.className = `badge ${newValue || 'unassigned'}`;
       
-      saveStateToCloud();
+      saveState();
       updateCounts();
     }
-  };
-
-  window.updateFeatureTime = function(input, moduleId, featureId) {
-    const module = state.modules.find(m => m.id === moduleId);
-    if (!module) return;
-    const feature = module.features.find(f => f.id === featureId);
-    if (!feature) return;
-
-    const val = parseFloat(input.value);
-    feature.time = !isNaN(val) && val >= 0 ? val : '';
-    
-    // Save locally
-    localStorage.setItem('feature-dashboard-state', JSON.stringify(state));
-    updateTotalTime();
-    
-    // Debounce cloud save
-    clearTimeout(window.saveTimeTimeout);
-    window.saveTimeTimeout = setTimeout(() => {
-      saveStateToCloud();
-    }, 1000);
   };
 
   window.addFeature = function(event, moduleId) {
@@ -2400,14 +1676,13 @@
       name,
       assignee: formData ? formData.get('assignee').trim() : '',
       status: formData ? formData.get('status') : 'todo',
-      priority: formData ? formData.get('priority') : 'normal',
-      notes: formData ? formData.get('notes').trim() : '',
-      time: formData ? formData.get('time') : ''
+      priority: formData ? formData.get('priority') : 'next',
+      notes: formData ? formData.get('notes').trim() : ''
     };
 
     module.features.push(newFeature);
     renderDashboard();
-    saveStateToCloud();
+    saveState();
   };
 
   window.deleteFeature = function(moduleId, featureId) {
@@ -2417,7 +1692,7 @@
     if (confirm('Weet je zeker dat je deze feature wilt verwijderen?')) {
       module.features = module.features.filter(f => f.id !== featureId);
       renderDashboard();
-      saveStateToCloud();
+      saveState();
     }
   };
 
@@ -2511,7 +1786,7 @@
 
     if (changed) {
       renderDashboard();
-      saveStateToCloud();
+      saveState();
     }
   }
 
@@ -2559,7 +1834,7 @@
 
     if (changed) {
       renderDashboard();
-      saveStateToCloud();
+      saveState();
     }
   };
 
@@ -2605,9 +1880,8 @@
             </td>
             <td>
               <select class="badge ${feature.status}" onchange="updateFeatureSelect(this, '${module.id}', '${feature.id}', 'status')">
-                <option value="live" ${feature.status === 'live' ? 'selected' : ''}>✓ Live</option>
-                <option value="test" ${feature.status === 'test' ? 'selected' : ''}>⏳ Moet getest</option>
-                <option value="test-fail" ${feature.status === 'test-fail' ? 'selected' : ''}>⚠️ Test fail</option>
+                <option value="live" ${feature.status === 'live' ? 'selected' : ''}>✓ Klaar</option>
+                <option value="review" ${feature.status === 'review' ? 'selected' : ''}>◐ Gebouwd, nog verifiëren</option>
                 <option value="bug" ${feature.status === 'bug' ? 'selected' : ''}>✗ Bekende bug</option>
                 <option value="wip" ${feature.status === 'wip' ? 'selected' : ''}>⚙ In ontwikkeling</option>
                 <option value="todo" ${feature.status === 'todo' ? 'selected' : ''}>○ Nog te bouwen</option>
@@ -2615,16 +1889,14 @@
             </td>
             <td class="prio-col">
               <select class="badge ${feature.priority}" onchange="updateFeatureSelect(this, '${module.id}', '${feature.id}', 'priority')">
-                <option value="critical" ${feature.priority === 'critical' ? 'selected' : ''}>Kritiek</option>
-                <option value="high" ${feature.priority === 'high' ? 'selected' : ''}>Hoog</option>
-                <option value="normal" ${feature.priority === 'normal' ? 'selected' : ''}>Normaal</option>
+                <option value="launch" ${feature.priority === 'launch' ? 'selected' : ''}>Voor lancering</option>
+                <option value="next" ${feature.priority === 'next' ? 'selected' : ''}>Hierna</option>
+                <option value="later" ${feature.priority === 'later' ? 'selected' : ''}>Later</option>
+                <option value="none" ${feature.priority === 'none' ? 'selected' : ''}>—</option>
               </select>
             </td>
             <td class="notes" contenteditable="true" onblur="updateFeatureText(this, '${module.id}', '${feature.id}', 'notes')" onkeydown="handleEnterKey(event)">
               ${escapeHtml(feature.notes)}
-            </td>
-            <td class="time-col">
-              <input type="number" class="time-input" min="0" step="0.5" placeholder="-" value="${feature.time || ''}" oninput="updateFeatureTime(this, '${module.id}', '${feature.id}')">
             </td>
             <td class="action-col">
               <button class="delete-btn" onclick="deleteFeature('${module.id}', '${feature.id}')" title="Feature verwijderen">&times;</button>
@@ -2644,18 +1916,17 @@
             <tr>
               <th class="drag-col"></th>
               <th>Feature</th>
-              <th>Naam / Assignee</th>
+              <th>Toegewezen aan</th>
               <th>Status</th>
               <th>Prio</th>
               <th>Notities</th>
-              <th style="width: 100px; text-align: right;">Tijd (uur)</th>
               <th class="action-col"></th>
             </tr>
           </thead>
           <tbody>
             ${rowsHtml}
             <tr class="add-row-placeholder">
-              <td colspan="8" style="padding: 12px;">
+              <td colspan="7" style="padding: 12px;">
                 <form class="add-task-form" onsubmit="addFeature(event, '${module.id}')">
                   <input class="task-input" name="name" type="text" placeholder="Nieuwe taak" required>
                   <select class="task-select" name="assignee" aria-label="Toegewezen aan">
@@ -2667,18 +1938,16 @@
                   <select class="task-select" name="status" aria-label="Status">
                     <option value="todo">Nog te bouwen</option>
                     <option value="wip">In ontwikkeling</option>
-                    <option value="test">Moet getest</option>
-                    <option value="test-fail">Test fail</option>
+                    <option value="review">Gebouwd, nog verifiëren</option>
                     <option value="bug">Bekende bug</option>
-                    <option value="live">Live</option>
+                    <option value="live">Klaar</option>
                   </select>
                   <select class="task-select" name="priority" aria-label="Prioriteit">
-                    <option value="normal">Normaal</option>
-                    <option value="high">Hoog</option>
-                    <option value="critical">Kritiek</option>
+                    <option value="next">Hierna</option>
+                    <option value="launch">Voor lancering</option>
+                    <option value="later">Later</option>
                   </select>
                   <input class="task-input" name="notes" type="text" placeholder="Notities">
-                  <input class="task-input" name="time" type="number" min="0" step="0.5" placeholder="Uren">
                   <button class="add-feature-btn" type="submit">+ Taak toevoegen</button>
                 </form>
               </td>
@@ -2690,37 +1959,17 @@
     });
 
     updateCounts();
-    updateTotalTime();
   }
 
-  async function loadState() {
-    // 1. Try loading from localStorage first
-    const localStateStr = localStorage.getItem('feature-dashboard-state');
-    if (localStateStr) {
-      state = JSON.parse(localStateStr);
-      renderDashboard();
-    }
-
-    // 2. Fetch from Firestore
+  function loadState() {
     try {
-      const docSnap = await getDoc(dataDocRef);
-      if (docSnap.exists()) {
-        state = docSnap.data();
-        localStorage.setItem('feature-dashboard-state', JSON.stringify(docSnap.data()));
-        renderDashboard();
-      } else {
-        console.log('No data in Firestore. Seeding database...');
-        state = { modules: SEED_DATA };
-        await saveStateToCloud();
-        renderDashboard();
-      }
-    } catch (e) {
-      console.error('Error loading state from Firestore:', e);
-      if (!localStateStr) {
-        state = { modules: SEED_DATA };
-        renderDashboard();
-      }
+      const savedState = localStorage.getItem(STORAGE_KEY);
+      state = savedState ? JSON.parse(savedState) : { modules: SEED_DATA };
+    } catch (error) {
+      console.warn('Lokale roadmap kon niet worden geladen; de gepubliceerde lijst wordt gebruikt.', error);
+      state = { modules: SEED_DATA };
     }
+    renderDashboard();
   }
 
   // AI Chat Assistant Integration
@@ -2983,11 +2232,10 @@
     try {
       const stats = {
         live: parseInt(document.getElementById('count-live')?.textContent || '0'),
-        test: parseInt(document.getElementById('count-test')?.textContent || '0'),
+        review: parseInt(document.getElementById('count-review')?.textContent || '0'),
         bug: parseInt(document.getElementById('count-bug')?.textContent || '0'),
         wip: parseInt(document.getElementById('count-wip')?.textContent || '0'),
-        todo: parseInt(document.getElementById('count-todo')?.textContent || '0'),
-        totalTime: document.getElementById('total-time')?.textContent || '0u'
+        todo: parseInt(document.getElementById('count-todo')?.textContent || '0')
       };
       
       // Build augmented message with category context
